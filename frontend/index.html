@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movies Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/main.css" />
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="login-page" class="login-page hidden">
+    <div class="login-box">
+      <div class="login-logo">
+        <span class="logo-icon">▶</span>
+        <h1>MOVIES<br><span>ADMIN</span></h1>
+      </div>
+      <div id="login-error" class="alert alert-error hidden"></div>
+      <div class="form-group">
+        <label>Логин</label>
+        <input type="text" id="login-username" placeholder="Введите логин" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label>Пароль</label>
+        <input type="password" id="login-password" placeholder="Введите пароль" autocomplete="current-password" />
+      </div>
+      <button class="btn btn-primary btn-full" id="login-btn">Войти</button>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app" class="hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon">▶</span>
+        <span>MOVIES<br><small>ADMIN</small></span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="movies">
+          <span class="nav-icon">🎬</span> Фильмы
+        </a>
+        <a href="#" class="nav-item" data-page="genres">
+          <span class="nav-icon">🏷</span> Жанры
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <span id="current-user" class="current-user"></span>
+        <button class="btn btn-outline btn-sm" id="logout-btn">Выйти</button>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+      <!-- ─── MOVIES PAGE ─── -->
+      <section id="page-movies" class="page active">
+        <div class="page-header">
+          <h2 class="page-title">Фильмы</h2>
+          <button class="btn btn-primary" id="add-movie-btn">+ Добавить фильм</button>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-bar">
+          <input type="text" id="search-title" placeholder="🔍 Поиск по названию..." class="filter-input" />
+          <select id="filter-genre" class="filter-select">
+            <option value="">Все жанры</option>
+          </select>
+          <div class="year-range">
+            <input type="number" id="filter-year-from" placeholder="Год от" class="filter-input filter-year" min="1888" max="2099" />
+            <span>—</span>
+            <input type="number" id="filter-year-to" placeholder="Год до" class="filter-input filter-year" min="1888" max="2099" />
+          </div>
+          <button class="btn btn-outline btn-sm" id="filter-btn">Применить</button>
+          <button class="btn btn-ghost btn-sm" id="reset-filter-btn">Сбросить</button>
+        </div>
+
+        <div id="movies-alert" class="alert hidden"></div>
+
+        <!-- Movies Table -->
+        <div class="table-wrapper">
+          <table class="data-table" id="movies-table">
+            <thead>
+              <tr>
+                <th>Постер</th>
+                <th>Название</th>
+                <th>Жанр</th>
+                <th>Год</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody id="movies-tbody">
+              <tr><td colspan="5" class="loading-row">Загрузка...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ─── GENRES PAGE ─── -->
+      <section id="page-genres" class="page">
+        <div class="page-header">
+          <h2 class="page-title">Жанры</h2>
+          <button class="btn btn-primary" id="add-genre-btn">+ Добавить жанр</button>
+        </div>
+
+        <div id="genres-alert" class="alert hidden"></div>
+
+        <div class="table-wrapper">
+          <table class="data-table" id="genres-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Название</th>
+                <th>Описание</th>
+                <th>Фильмов</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody id="genres-tbody">
+              <tr><td colspan="5" class="loading-row">Загрузка...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ─── MODAL ─── -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Заголовок</h3>
+        <button class="modal-close" id="modal-close-btn">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Dynamic content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TRAILER MODAL ─── -->
+  <div id="trailer-overlay" class="modal-overlay hidden">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h3 id="trailer-title">Трейлер</h3>
+        <button class="modal-close" id="trailer-close-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <video id="trailer-video" controls style="width:100%;border-radius:8px;background:#000;"></video>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
